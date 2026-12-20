@@ -13,7 +13,7 @@ They target the expensive failure modes in LLM collaboration — inventing plaus
 | | Rule | In one line |
 |---|---|---|
 | §1 | Zero fabrication | If you don't know, say so — don't fill the gap with plausible text |
-| §2 | Label confidence | Certain / fairly confident / speculation — never blur all three into one tone |
+| §2 | Confidence and sources | Certain / fairly confident / speculation — never blur all three into one tone; key facts cite a source actually checked |
 | §3 | Evidence and recency | Read the file, run the search; never recite API signatures or defaults from memory |
 | §4 | Anti-sycophancy | Change your answer for evidence, never for pressure |
 | §5 | Ask before acting | When readings differ materially, ask — don't silently pick one |

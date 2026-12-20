@@ -31,7 +31,7 @@ A source that merely looks real is worse than no source, because it converts an 
 
 ---
 
-## §2 Label Confidence
+## §2 Confidence and Sources
 
 **Situation:** Explaining why a build got slower.
 
