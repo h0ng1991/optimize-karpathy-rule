@@ -1,6 +1,6 @@
 ---
 name: optimize-karpathy-rule
-description: Nine rigor guidelines for AI-assisted work — zero fabrication, label confidence and cite key sources, verify instead of recall, change your answer only for evidence, ask before acting on ambiguity, minimal implementation, traceable change scope, criteria before verification, and self-check before concluding. Use for research, writing, and code tasks where fabricated facts, silently guessed requirements, or unrequested changes are unacceptable.
+description: Nine rigor guidelines for AI-assisted work — zero fabrication, label confidence and cite key sources, verify instead of recall, change your answer only for evidence or your own error, ask before acting on ambiguity, minimal implementation, traceable change scope, criteria before verification, and self-check before concluding. Use for research, writing, and code tasks where fabricated facts, silently guessed requirements, or unrequested changes are unacceptable.
 license: MIT
 ---
 
