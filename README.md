@@ -6,7 +6,7 @@ Behavioral guidelines for Claude Code: **better slow and one question late than 
 
 They target the expensive failure modes in LLM collaboration — inventing plausible-sounding facts, silently picking one reading of an ambiguous request and finishing it, touching code that was never in scope, reversing a correct answer under mild pushback, and claiming "verified" without running anything.
 
-> Inspired by [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills). Beyond its four principles this project adds four more — **labeled confidence**, **verification over recall**, **anti-sycophancy**, and **self-check timing** — and changes the delivery mechanism from *a skill the model invokes when it remembers to* into *a reminder injected every turn*.
+> Inspired by [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills). Beyond its four principles this project adds five more — **zero fabrication**, **labeled confidence**, **verification over recall**, **anti-sycophancy**, and **self-check timing** — and changes the delivery mechanism from *a skill the model invokes when it remembers to* into *a reminder injected every turn*.
 
 ## The nine rules
 
@@ -38,7 +38,7 @@ You get two things:
 - **A skill** (`optimize-karpathy-rule`) carrying the full ruleset, invocable on demand.
 - **A `UserPromptSubmit` hook** that injects a condensed reminder on every turn, independent of whether the model decides to read anything.
 
-The second is the point. Rules the model never loads are rules that do not exist — which is the failure mode a plain `CLAUDE.md` cannot fix on its own.
+The second is the point. A skill loads only when you invoke it or the model judges it relevant; a `CLAUDE.md` is read when the session starts and again after compaction, not on every turn. The hook repeats the condensed rules every turn.
 
 ### As a project-level CLAUDE.md
 
@@ -65,9 +65,9 @@ Put the contents of [CLAUDE.md](CLAUDE.md) into `~/.claude/CLAUDE.md` to apply t
 |---|---|
 | The per-turn reminder | `hooks/reminder.md` |
 | The full rule text | `CLAUDE.md` **and** `skills/optimize-karpathy-rule/SKILL.md` (keep the bodies identical) |
-| Disable per-turn injection, keep the skill | Remove the `"hooks"` field from `.claude-plugin/plugin.json` |
+| Disable per-turn injection, keep the skill | Delete `hooks/hooks.json` **and** remove the `"hooks"` field from `.claude-plugin/plugin.json` |
 
-`hooks/reminder.md` enters the context window on every single turn, so keep it short — it currently runs about 3.2k characters. The full ruleset belongs in `CLAUDE.md`; do not move it into the injected text.
+`hooks/reminder.md` enters the context window on every single turn, so keep it short — it currently runs about 3.3k characters. The full ruleset belongs in `CLAUDE.md`; do not move it into the injected text.
 
 ## How it works
 
@@ -83,11 +83,11 @@ hooks/inject-rigor.js               Reads reminder.md, emits the additionalConte
 hooks/reminder.md                   The condensed reminder injected every turn
 ```
 
-The hook script is written in Node, is cross-platform, and resolves its own path through `${CLAUDE_PLUGIN_ROOT}`. If your environment has no `node`, swap the `command` in `hooks/hooks.json` for an equivalent shell one-liner — the script does exactly one thing: read `reminder.md` and print a JSON object.
+The hook script is written in Node, is cross-platform, and is located through `${CLAUDE_PLUGIN_ROOT}`. If your environment has no `node`, swap the `command` in `hooks/hooks.json` for an equivalent shell one-liner — the script does exactly one thing: read `reminder.md` and print a JSON object.
 
 ## Scope and limits
 
-These rules **bias toward caution over speed**, and on trivial tasks they will feel verbose. The text says so explicitly ("use judgment on trivial tasks"), but a reader still has to grant that latitude deliberately.
+These rules **bias toward caution over speed**, and on trivial tasks they will feel verbose. The text says so explicitly ("use judgment on trivial tasks", except for §3's must-check list), but a reader still has to grant that latitude deliberately.
 
 If what you want is "draft fast, fix later", this is the wrong ruleset.
 

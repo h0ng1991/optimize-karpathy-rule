@@ -99,7 +99,7 @@ For working with an AI as a collaborator rather than a code printer: **better sl
 - **No error handling for scenarios that cannot occur** — but **external input and failures that can really happen must be handled**.
 - If the code I just wrote could be clearly simpler, rewrite it — **the goal is simplicity, not fewer lines**.
 - Ask: would a senior engineer call this overengineered? If yes → simplify.
-- ⚖️ **Division of labor with §7**: this rule says "don't do extra"; §7 says "clean up what you touched".
+- ⚖️ **Division of labor with §7**: this rule says "don't do extra"; §7 says "properly fix what is in scope".
   - An impossible scenario is not a defect; don't write defensive code for it.
   - This rule constrains only the code I write this time — **it is not a license to rewrite existing code**; out-of-scope existing code is left alone per §7.
 

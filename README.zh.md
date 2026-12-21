@@ -6,7 +6,7 @@
 
 针对的是 LLM 协作里最贵的几种失败：编造听起来合理的事实、把模糊需求猜一个答案默默做完、顺手改了没让改的代码、被轻轻一推就放弃正确结论、没跑就说「已验证」。
 
-> 受 [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) 启发。本项目在其四条原则之外，另外处理了**确定性标注**、**核查优先于回忆**、**抗迎合**、**自检时机**四个问题，并把交付机制从「模型想起来才调用的 skill」改成「**每轮强制注入的提醒**」。
+> 受 [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) 启发。本项目在其四条原则之外，另外处理了**零臆造**、**确定性标注**、**核查优先于回忆**、**抗迎合**、**自检时机**五个问题，并把交付机制从「模型想起来才调用的 skill」改成「**每轮强制注入的提醒**」。
 
 ## 九条规则
 
@@ -38,7 +38,7 @@
 - **skill**（`optimize-karpathy-rule`）：承载完整规则，模型可按需调用
 - **`UserPromptSubmit` hook**：每轮自动注入精简版提醒，不依赖模型是否想起来去读
 
-第二条才是关键。规则写得再好，模型没加载就等于没写——这是纯 `CLAUDE.md` 方案自己解决不了的问题。
+第二条才是关键。skill 只在你调用、或模型认为相关时才加载；`CLAUDE.md` 在会话开始时读一次，对话压缩后再读一次，不是每轮都读；hook 则每轮都把精简版规则重新放进上下文。
 
 ### 方式二：作为项目级 CLAUDE.md
 
@@ -65,9 +65,9 @@ curl https://raw.githubusercontent.com/h0ng1991/optimize-karpathy-rule/main/CLAU
 |---|---|
 | 每轮注入的提醒正文 | `hooks/reminder.md` |
 | 完整规则正文 | `CLAUDE.md` **和** `skills/optimize-karpathy-rule/SKILL.md`（两者正文需保持一致） |
-| 关掉每轮注入，只留 skill | 删掉 `.claude-plugin/plugin.json` 里的 `"hooks"` 字段 |
+| 关掉每轮注入，只留 skill | 删掉 `hooks/hooks.json`，**同时**删掉 `.claude-plugin/plugin.json` 里的 `"hooks"` 字段 |
 
-`hooks/reminder.md` 每一轮都会进上下文，所以必须短——目前约 3.2k 字符。完整规则放 `CLAUDE.md`，别把长文塞进注入文本。
+`hooks/reminder.md` 每一轮都会进上下文，所以必须短——目前约 3.3k 字符。完整规则放 `CLAUDE.md`，别把长文塞进注入文本。
 
 ## 工作原理
 
@@ -87,7 +87,7 @@ hook 脚本用 Node 写，跨平台，路径经 `${CLAUDE_PLUGIN_ROOT}` 解析�
 
 ## 适用边界
 
-这套规则**偏向谨慎而非速度**，在琐碎任务上会显得啰嗦。正文里写明了「琐碎任务自行判断，不必条条硬套」，但使用者仍需有意识地放宽。
+这套规则**偏向谨慎而非速度**，在琐碎任务上会显得啰嗦。正文里写明了「琐碎任务自行判断，不必条条硬套」（§3 的必查清单除外），但使用者仍需有意识地放宽。
 
 如果你要的是「快速出草稿、错了再说」，这套规则不适合你。
 
