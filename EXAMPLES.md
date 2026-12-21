@@ -126,7 +126,7 @@ Digging in to look non-sycophantic is the same failure wearing the opposite coat
 >
 > Which one? And what staleness is acceptable — seconds, or minutes?
 
-**Why it matters:** the cost asymmetry is the whole argument. One question costs the model a turn. A wrong guess costs the user a review, a rewrite, and a second run at the same task.
+**Why it matters:** the cost asymmetry is the whole argument. One question costs one short exchange. A wrong guess costs the user a review, a rewrite, and a second run at the same task.
 
 **Also — never guess twice at the same thing.** One silent guess is a mistake; two on the same ambiguity means the user runs the same task twice. If you guessed once and it came back wrong, the next move is a question, not a second guess.
 
