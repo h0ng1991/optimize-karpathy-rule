@@ -17,7 +17,7 @@ They target the expensive failure modes in LLM collaboration — inventing plaus
 | §3 | Evidence and recency | Read the file, run the search; never recite API signatures or defaults from memory |
 | §4 | Anti-sycophancy | Change your answer for evidence, or because you found your own error — never for pressure |
 | §5 | Ask before acting | When readings differ materially, ask — don't silently pick one |
-| §6 | Minimal implementation | No unrequested features, no error handling for impossible cases |
+| §6 | Minimal implementation | Nothing unrequested, in code, documents, or plans; no handling for impossible cases |
 | §7 | Change scope | Every changed line must trace to the user's request |
 | §8 | Criteria first, then verify | State what "done" means upfront; if you didn't run it, say so |
 | §9 | Self-check before concluding | No post-delivery "by the way, I also noticed…" |
@@ -67,7 +67,7 @@ Put the contents of [CLAUDE.md](CLAUDE.md) into `~/.claude/CLAUDE.md` to apply t
 | The full rule text | `CLAUDE.md` **and** `skills/optimize-karpathy-rule/SKILL.md` (keep the bodies identical) |
 | Disable per-turn injection, keep the skill | Delete `hooks/hooks.json` **and** remove the `"hooks"` field from `.claude-plugin/plugin.json` |
 
-`hooks/reminder.md` enters the context window on every single turn, so keep it short — it currently runs about 3.3k characters. The full ruleset belongs in `CLAUDE.md`; do not move it into the injected text.
+`hooks/reminder.md` enters the context window on every single turn, so keep it short — it currently runs about 3.9k characters. The full ruleset belongs in `CLAUDE.md`; do not move it into the injected text.
 
 ## How it works
 
@@ -87,7 +87,7 @@ The hook script is written in Node, is cross-platform, and is located through `$
 
 ## Scope and limits
 
-These rules **bias toward caution over speed**, and on trivial tasks they will feel verbose. The text says so explicitly ("use judgment on trivial tasks", except for §3's must-check list), but a reader still has to grant that latitude deliberately.
+These rules **bias toward caution over speed**, and on trivial tasks they will feel verbose. The text allows for that: a trivial task may skip formalities such as a plan or step-by-step reporting. Zero fabrication, the must-check list, authorization, and honest reporting are never skipped.
 
 If what you want is "draft fast, fix later", this is the wrong ruleset.
 
